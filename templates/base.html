@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Youth Soccer Academy{% endblock %}</title>
+<style>
+:root{--green:#1b7f4b;--header:#12372a;--line:#d9e2dc;--bg:#f4f7f5;--card:#fff;--text:#16211b;--muted:#6b7a71;--th:#eaf3ee;--thtext:#12372a;--th-hover:#dcebe2;--stripe:#f8fbf9;--hover:#eef6f1;--input:#b8c7bd;--code:#eef2ef;--err-bg:#fdecec;--err-line:#d44;--err-text:#7a1c1c;--ok-bg:#e7f6ec;--ok-line:#3a9a5c;--ok-text:#14532d;--arrow:#9ab0a3;--btn-hover:#156a3f}
+:root[data-theme=dark]{--green:#3fb97a;--header:#0b1f17;--line:#2a3c33;--bg:#101915;--card:#17231d;--text:#e6efe9;--muted:#9bb0a4;--th:#1f3329;--thtext:#cfe6d9;--th-hover:#27413a;--stripe:#1a2a22;--hover:#223a2e;--input:#3b5247;--code:#223228;--err-bg:#3a1a1a;--err-line:#c55;--err-text:#f5c2c2;--ok-bg:#16301f;--ok-line:#3a9a5c;--ok-text:#bfe8cf;--arrow:#587468;--btn-hover:#34a56c}
+*{box-sizing:border-box}
+body{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;margin:0;background:var(--bg);color:var(--text);line-height:1.45}
+header{background:var(--header);color:#fff}
+.bar{max-width:1000px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.brand,.brand:visited{font-size:1.2rem;font-weight:700;color:#fff;text-decoration:none}
+nav{display:flex;align-items:center;flex-wrap:wrap}
+nav a,nav a:visited{color:#cfe6d9;text-decoration:none;margin-left:6px;padding:6px 12px;border-radius:6px}
+nav a:hover{background:rgba(255,255,255,.12);color:#fff}
+#theme-toggle{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:6px;padding:6px 12px;margin:0 0 0 10px;font-size:.95rem;cursor:pointer}
+#theme-toggle:hover{background:rgba(255,255,255,.22)}
+main{max-width:1000px;margin:24px auto;padding:0 20px}
+h2{margin:0 0 6px}
+a{color:var(--green)}
+a:visited{color:var(--green)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:22px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.hint{color:var(--muted);margin:0 0 12px;font-size:.92rem}
+.hero{margin:0 0 18px}
+.hero h2{font-size:1.7rem;margin:0 0 4px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.tile{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;text-decoration:none;color:var(--text);box-shadow:0 1px 2px rgba(0,0,0,.04);transition:transform .08s,border-color .08s}
+.tile:visited{color:var(--text)}
+.tile:hover{border-color:var(--green);transform:translateY(-2px)}
+.tile .icon{font-size:1.6rem}
+.tile h3{margin:6px 0 4px;color:var(--text)}
+.tile p{margin:0;color:var(--muted);font-size:.92rem}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+thead th{background:var(--th);font-size:.82rem;text-transform:uppercase;letter-spacing:.03em;color:var(--thtext);user-select:none}
+tbody tr:nth-child(even){background:var(--stripe)}
+tbody tr:hover{background:var(--hover)}
+th.sortable{cursor:pointer}
+th.sortable:hover{background:var(--th-hover)}
+th.sortable::after{content:"\2195";margin-left:6px;color:var(--arrow);font-size:.85em}
+th.sortable[aria-sort=ascending]::after{content:"\25B2";color:var(--green)}
+th.sortable[aria-sort=descending]::after{content:"\25BC";color:var(--green)}
+form label{display:block;margin:12px 0 4px;font-weight:600;font-size:.92rem}
+input,select{padding:8px 10px;border:1px solid var(--input);border-radius:6px;font-size:1rem;min-width:240px;background:var(--card);color:var(--text)}
+input:focus,select:focus{outline:2px solid var(--green);outline-offset:0}
+button{background:var(--green);color:#fff;border:0;border-radius:6px;padding:9px 18px;font-size:1rem;cursor:pointer;margin-top:14px}
+button:hover{background:var(--btn-hover)}
+.err{background:var(--err-bg);border:1px solid var(--err-line);border-radius:8px;padding:10px 14px;margin:12px 0;color:var(--err-text)}
+.ok{background:var(--ok-bg);border:1px solid var(--ok-line);border-radius:8px;padding:10px 14px;margin:12px 0;color:var(--ok-text)}
+code{background:var(--code);padding:1px 5px;border-radius:4px}
+</style>
+<script>
+// Apply the saved theme (or the system preference) before the page paints, to avoid a flash.
+(function () {
+  var t = null;
+  try { t = localStorage.getItem("theme"); } catch (e) {}
+  if (!t) { t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; }
+  document.documentElement.setAttribute("data-theme", t);
+})();
+</script></head><body>
+<header><div class="bar"><a class="brand" href="/">&#9917; Youth Soccer Academy</a>
+<nav><a href="/players">Players</a><a href="/search">Search</a><a href="/report">Report</a><a href="/players/new">Add player</a><button id="theme-toggle" type="button" aria-label="Switch between light and dark mode"></button></nav></div></header>
+<main>
+{% block body %}{% endblock %}
+</main>
+<script>
+// Light / dark toggle. The choice is remembered in the browser.
+(function () {
+  var btn = document.getElementById("theme-toggle");
+  function label() { btn.textContent = document.documentElement.getAttribute("data-theme") === "dark" ? "\u2600 Light" : "\u263E Dark"; }
+  label();
+  btn.addEventListener("click", function () {
+    var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    label();
+  });
+})();
+</script>
+<script>
+// Click a column header to sort that table ascending, click again for descending.
+document.querySelectorAll("table.sortable-table").forEach(function (table) {
+  var headers = table.querySelectorAll("thead th");
+  var tbody = table.tBodies[0];
+  headers.forEach(function (th, col) {
+    th.classList.add("sortable");
+    th.setAttribute("tabindex", "0");
+    function sortBy() {
+      var asc = th.getAttribute("aria-sort") !== "ascending";
+      headers.forEach(function (h) { h.removeAttribute("aria-sort"); });
+      th.setAttribute("aria-sort", asc ? "ascending" : "descending");
+      var rows = Array.prototype.slice.call(tbody.rows).filter(function (r) { return r.cells.length === headers.length; });
+      var vals = rows.map(function (r) { return r.cells[col].textContent.trim(); });
+      var numeric = vals.every(function (v) { return v === "" || /^-?\d+(\.\d+)?$/.test(v); });
+      rows.sort(function (a, b) {
+        var x = a.cells[col].textContent.trim(), y = b.cells[col].textContent.trim(), r;
+        if (numeric) { r = (x === "" ? -Infinity : parseFloat(x)) - (y === "" ? -Infinity : parseFloat(y)); if (isNaN(r)) r = 0; }
+        else { r = x.localeCompare(y, undefined, { numeric: true, sensitivity: "base" }); }
+        return asc ? r : -r;
+      });
+      rows.forEach(function (r) { tbody.appendChild(r); });
+    }
+    th.addEventListener("click", sortBy);
+    th.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); sortBy(); } });
+  });
+});
+</script>
+</body></html>
