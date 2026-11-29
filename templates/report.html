@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block body %}
+<div class="card">
+<h2>Standings</h2>
+<p class="hint">3 points for a win, 1 for a draw (view <code>match_results</code>, D4 Query 13). Click a heading to sort.</p>
+<div class="wrap"><table class="sortable-table">
+<thead><tr><th>Team</th><th>Played</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>Points</th></tr></thead>
+<tbody>{% for r in standings %}<tr><td>{{ r.team }}</td><td>{{ r.played }}</td><td>{{ r.wins }}</td><td>{{ r.draws }}</td><td>{{ r.losses }}</td><td>{{ r.goals_for }}</td><td>{{ r.goals_against }}</td><td>{{ r.points }}</td></tr>{% endfor %}</tbody>
+</table></div>
+</div>
+<div class="card">
+<h2>Top scorer per team</h2>
+<p class="hint">Ties included (window function with PARTITION BY team, D4 Query 6).</p>
+<div class="wrap"><table class="sortable-table">
+<thead><tr><th>Team</th><th>First name</th><th>Last name</th><th>Goals</th></tr></thead>
+<tbody>{% for r in scorers %}<tr><td>{{ r.team }}</td><td>{{ r.first_name }}</td><td>{{ r.last_name }}</td><td>{{ r.goals }}</td></tr>{% endfor %}</tbody>
+</table></div>
+</div>
+{% endblock %}
