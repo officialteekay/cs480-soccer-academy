@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block body %}
+<div class="card">
+<h2>Search players</h2>
+<form method="get" action="/search">
+<label for="name">Name contains</label><input id="name" name="name" value="{{ name }}">
+<label for="team_id">Team</label><select id="team_id" name="team_id"><option value="">Any team</option>
+{% for t in teams %}<option value="{{ t.team_id }}" {% if t.team_id|string == team_id %}selected{% endif %}>{{ t.name }}</option>{% endfor %}</select>
+<div><button type="submit">Search</button></div>
+</form>
+</div>
+{% if rows is not none %}<div class="card"><h2>{{ rows|length }} result(s)</h2>{% include "_players_table.html" %}</div>{% endif %}
+{% endblock %}
