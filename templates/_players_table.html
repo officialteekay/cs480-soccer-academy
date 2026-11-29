@@ -1,0 +1,6 @@
+<div class="wrap"><table class="sortable-table">
+<thead><tr><th>ID</th><th>First name</th><th>Last name</th><th>Date of birth</th><th>Team</th><th>Positions</th></tr></thead>
+<tbody>
+{% for r in rows %}<tr><td>{{ r.player_id }}</td><td>{{ r.first_name }}</td><td>{{ r.last_name }}</td><td>{{ r.date_of_birth }}</td><td>{{ r.team }}</td><td>{{ r.positions }}</td></tr>
+{% else %}<tr><td colspan="6">No players found.</td></tr>{% endfor %}
+</tbody></table></div>
