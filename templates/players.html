@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}
+<div class="card">
+<h2>Players ({{ rows|length }})</h2>
+<p class="hint">Click a column heading to sort. Click again to reverse.</p>
+{% include "_players_table.html" %}
+</div>
+{% endblock %}
