@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block body %}
+<div class="hero">
+<h2>Youth Soccer Academy</h2>
+<p class="hint">Players, parents, coaches, teams and matches, read live from the MySQL database.</p>
+</div>
+<div class="tiles">
+<a class="tile" href="/players"><div class="icon">&#128101;</div><h3>Players</h3><p>Every player with team and positions</p></a>
+<a class="tile" href="/search"><div class="icon">&#128269;</div><h3>Search</h3><p>Find players by name and/or team</p></a>
+<a class="tile" href="/report"><div class="icon">&#127942;</div><h3>Report</h3><p>League standings and top scorers per team</p></a>
+<a class="tile" href="/players/new"><div class="icon">&#10133;</div><h3>Add player</h3><p>Insert form with a team foreign key</p></a>
+</div>
+{% endblock %}

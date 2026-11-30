@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block body %}
+<div class="card">
+<h2>Add a player</h2>
+{% if message %}<div class="ok">{{ message }}</div>{% endif %}
+{% if error %}<div class="err">{{ error }}</div>{% endif %}
+<form method="post" action="/players/new">
+<label for="first_name">First name</label><input id="first_name" name="first_name" value="{{ form.first_name or '' }}">
+<label for="last_name">Last name</label><input id="last_name" name="last_name" value="{{ form.last_name or '' }}">
+<label for="date_of_birth">Date of birth (YYYY-MM-DD)</label><input id="date_of_birth" name="date_of_birth" value="{{ form.date_of_birth or '' }}">
+<label for="team_id">Team ID (1 to {{ teams|length }})</label><input id="team_id" name="team_id" value="{{ form.team_id or '' }}">
+<label for="position">Position (optional)</label><input id="position" name="position" value="{{ form.position or '' }}">
+<p class="hint">Positions: goalkeeper, defender, midfielder, winger, striker.</p>
+<div><button type="submit">Add player</button></div>
+</form>
+<p class="hint">Teams: {% for t in teams %}{{ t.team_id }} = {{ t.name }}{% if not loop.last %}, {% endif %}{% endfor %}</p>
+</div>
+{% endblock %}
